@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Приглашение ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ecf,#ff69b4);
+  color:white;
+  text-align:center;
+}
+
+.hearts{
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+.heart{
+  position:absolute;
+  animation:float 10s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-120vh);}
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:900px;
+  backdrop-filter:blur(10px);
+}
+
+.girl-photo{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid white;
+  margin-bottom:10px;
+}
+
+.buttons{
+  position:relative;
+  height:120px;
+}
+
+button{
+  position:absolute;
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+}
+
+#yesBtn{
+  background:white;
+  color:#ff1493;
+  left:35%;
+  top:40px;
+}
+
+#noBtn{
+  background:#ff4d6d;
+  color:white;
+  left:55%;
+  top:40px;
+}
+
+.box{
+  display:none;
+  margin-top:15px;
+}
+
+.items{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.item{
+  width:160px;
+  background:rgba(255,255,255,0.2);
+  border-radius:15px;
+  padding:10px;
+  cursor:pointer;
+}
+
+.item img{
+  width:100%;
+  height:90px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.final{
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<div class="container">
+
+<img src="girl.jpg" class="girl-photo">
+
+<h1>❤️ Пойдёшь со мной? ❤️</h1>
+
+<div class="buttons">
+<button id="yesBtn">Да 💖</button>
+<button id="noBtn">Нет 😢</button>
+</div>
+
+<!-- МЕСТО -->
+<div class="box" id="placeBox">
+<h2>Выбери место 🍽️</h2>
+<div class="items">
+
+<div class="item" onclick="selectPlace('La Tartine')">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+La Tartine
+</div>
+
+<div class="item" onclick="selectPlace('Nedelka')">
+<img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c">
+Nedelka
+</div>
+
+<div class="item" onclick="selectPlace('Capito')">
+<img src="https://images.unsplash.com/photo-1555992336-03a23c9a7d40">
+Capito
+</div>
+
+<div class="item" onclick="selectPlace('MOTE')">
+<img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8">
+MOTE
+</div>
+
+<div class="item" onclick="selectPlace('Okadzaki')">
+<img src="https://images.unsplash.com/photo-1553621042-f6e147245754">
+Okadzaki
+</div>
+
+<div class="item" onclick="selectPlace('Hanok')">
+<img src="https://images.unsplash.com/photo-1541542684-4a6f5c6f3f5f">
+Hanok
+</div>
+
+<div class="item" onclick="selectPlace('Med Coffee')">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+Med Coffee & Kitchen
+</div>
+
+</div>
+</div>
+
+<!-- ВРЕМЯ -->
+<div class="box" id="timeBox">
+<h2>Выбери время ⏰</h2>
+<div class="items">
+
+<script>
+const times = [
+"Сб 15:00","Сб 16:00","Сб 17:00","Сб 18:00","Сб 19:00",
+"Вс 15:00","Вс 16:00","Вс 17:00","Вс 18:00","Вс 19:00"
+];
+document.write(
+times.map(t=>`<div class="item" onclick="selectTime('${t}')">${t}</div>`).join("")
+);
+</script>
+
+</div>
+</div>
+
+<!-- ФИНАЛ -->
+<div class="final" id="finalBox">
+<h1>💖 Спасибо 💖</h1>
+<p id="result"></p>
+</div>
+
+</div>
+
+<script>
+
+let place = "";
+
+/* музыка */
+document.body.addEventListener("click",()=>{
+document.getElementById("music").play();
+},{once:true});
+
+/* сердце */
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*10)+"s";
+document.body.appendChild(h);
+}
+
+/* нет убегает */
+noBtn.onmouseover=()=>{
+noBtn.style.left=Math.random()*300+"px";
+noBtn.style.top=Math.random()*300+"px";
+}
+
+/* да */
+yesBtn.onclick=()=>{
+document.querySelector(".buttons").style.display="none";
+placeBox.style.display="block";
+}
+
+/* место */
+function selectPlace(p){
+place=p;
+placeBox.style.display="none";
+timeBox.style.display="block";
+}
+
+/* время */
+function selectTime(t){
+timeBox.style.display="none";
+finalBox.style.display="block";
+
+result.innerHTML =
+`📍 ${place}<br>⏰ ${t}`;
+
+sendTG(place,t);
+}
+
+/* TELEGRAM */
+function sendTG(place,time){
+
+const token="8911869561:AAFYzjr18eL4DiKyt7pDyug3_VQqtXy-VuA";
+const chat_id="849645802";
+
+fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=`+
+encodeURIComponent(`❤️ СВИДАНИЕ\n📍 ${place}\n⏰ ${time}`));
+}
+
+</script>
+
+</body>
+</html>
